@@ -1,0 +1,383 @@
+/* ====================================================
+   Global Variables and Resets
+==================================================== */
+:root {
+    --text-color: #000;
+    --background-color: #e9e6e6;
+    --primary-color: #00bfa5;
+    --secondary-color: #ff8a65;
+    --accent-color: #20786e;
+    --card-background: #ffffff;
+    --input-bg: #ffffff;
+    --input-border: #ccc;
+    --button-hover: #00a38f;
+    --link-color: var(--primary-color);
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* ====================================================
+   Typography & Links
+==================================================== */
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    transition: text-decoration 0.2s;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ====================================================
+   Layout
+==================================================== */
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbarAdjust {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ====================================================
+   Header
+==================================================== */
+.header {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+}
+
+/* ====================================================
+   Chat Components
+==================================================== */
+.chatBox {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    background-color: var(--card-background);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: linear-gradient(135deg, #f5f5f5, #ffffff);
+}
+
+/* Scrollbar */
+.messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 4px;
+}
+
+/* ====================================================
+   Messages
+==================================================== */
+.aiMessage,
+.userMessage {
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    max-width: 75%;
+    word-wrap: break-word;
+    font-size: 1rem;
+    animation: slideIn 0.4s ease-out;
+}
+
+.aiMessage {
+    background-color: var(--secondary-color);
+    color: var(--card-background);
+}
+
+.userMessage {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    align-self: flex-end;
+}
+
+/* ====================================================
+   Input Section
+==================================================== */
+.inputContainer {
+    display: flex;
+    border-top: 1px solid var(--input-border);
+    background-color: var(--card-background);
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* ====================================================
+   Buttons
+==================================================== */
+.sendButton,
+.btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.sendButton {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+}
+
+.sendButton:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--button-hover);
+    transform: translateY(-2px);
+}
+
+.sendButton:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.sendButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--card-background);
+}
+
+/* ====================================================
+   Error
+==================================================== */
+.error {
+    color: var(--secondary-color);
+    background-color: #ffece6;
+    border: 1px solid var(--secondary-color);
+    padding: 0.75rem;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+/* ====================================================
+   Animations
+==================================================== */
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.fadeIn {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.slideUp {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* ====================================================
+   Loader
+==================================================== */
+.loader {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 1rem auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ====================================================
+   Cards
+==================================================== */
+.card {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.card-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.card-body {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* ====================================================
+   Forms
+==================================================== */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* ====================================================
+   Utility Classes
+==================================================== */
+.textCenter { text-align: center; }
+.textBold { font-weight: bold; }
+.textItalic { font-style: italic; }
+.textUnderline { text-decoration: underline; }
+.marginAuto { margin: auto; }
+.fullWidth { width: 100%; }
+
+.flex { display: flex; }
+.flexColumn { flex-direction: column; }
+.flexCenter { justify-content: center; align-items: center; }
+
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mt-3 { margin-top: 3rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+.mb-3 { margin-bottom: 3rem; }
+.p-1 { padding: 1rem; }
+.p-2 { padding: 2rem; }
+.rounded { border-radius: 8px; }
+.shadow { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); }
+.border { border: 1px solid var(--input-border); }
+
+/* ====================================================
+   Footer
+==================================================== */
+footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--input-border);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ====================================================
+   Responsive Design
+==================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    .header {
+        font-size: 2rem;
+    }
+    .inputContainer {
+        flex-direction: column;
+    }
+    .sendButton {
+        margin-top: 1rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        font-size: 1.8rem;
+    }
+    .aiMessage,
+    .userMessage {
+        max-width: 90%;
+        font-size: 0.95rem;
+    }
+}
